@@ -152,5 +152,51 @@ window.ILION = (() => {
   const onScroll = () => { top.classList.toggle('show', scrollY > 600); header?.classList.toggle('scrolled', scrollY > 10); };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+  // ── 메뉴 아래 원료 검색 줄 (취급 원료 페이지 제외) ──
+  if (header && page !== 'products') {
+    const bar = document.createElement('div');
+    bar.className = 'sbar';
+    bar.innerHTML = `<div class="wrap"><form class="hsearch" id="hsearch" action="products.html" method="get" role="search">
+      <label for="hq" class="sr">원료 검색</label>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="hq" name="q" type="search" placeholder="원료명, INCI, 효능, 제조사로 검색" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hsug" aria-autocomplete="list">
+      <button class="btn pri" type="submit">검색</button>
+      <ul class="hsug" id="hsug" role="listbox" hidden></ul></form></div>`;
+    header.after(bar);
+    const form = bar.querySelector('form'), q = bar.querySelector('#hq'), box = bar.querySelector('#hsug');
+    let ps = null, sel = -1;
+    const load = () => ps ? Promise.resolve(ps) : products().then(x => (ps = x));
+    const mark = (txt, k) => { const e = esc(txt); if (!k) return e;
+      return e.replace(new RegExp(esc(k).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), m => `<mark>${m}</mark>`); };
+    const close = () => { box.hidden = true; q.setAttribute('aria-expanded', 'false'); sel = -1; };
+    const show = async () => {
+      const k = q.value.trim(); if (!k) return close();
+      const list = await load(); if (q.value.trim() !== k) return;
+      const kl = k.toLowerCase();
+      const hits = list.filter(p => [p.name, p.maker, p.inci, p.eff].join(' ').toLowerCase().includes(kl));
+      box.innerHTML = hits.slice(0, 6).map((p, i) => `<li><a role="option" id="hs${i}" href="products.html?q=${encodeURIComponent(p.name)}">
+          <b>${mark(p.name, k)}</b><small>${mark(p.maker, k)}${p.eff ? ' · ' + mark(p.eff, k) : ''}</small></a></li>`).join('')
+        + (hits.length ? `<li><a class="all" href="products.html?q=${encodeURIComponent(k)}">'${esc(k)}' 검색 결과 ${hits.length}개 모두 보기 →</a></li>`
+                       : `<li class="none">'${esc(k)}'에 맞는 원료가 없어요. 다른 단어로 찾아보세요.</li>`);
+      box.hidden = false; q.setAttribute('aria-expanded', 'true'); sel = -1;
+    };
+    const move = d => {
+      const links = [...box.querySelectorAll('a')]; if (!links.length) return;
+      sel = (sel + d + links.length) % links.length;
+      links.forEach((a, i) => a.setAttribute('aria-selected', i === sel));
+      q.setAttribute('aria-activedescendant', links[sel].id || '');
+    };
+    q.addEventListener('input', show);
+    q.addEventListener('focus', () => { load(); if (q.value.trim()) show(); });
+    q.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (box.hidden) show(); else move(1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+      else if (e.key === 'Escape') close();
+      else if (e.key === 'Enter' && sel >= 0) { e.preventDefault(); box.querySelectorAll('a')[sel].click(); }
+    });
+    document.addEventListener('click', e => { if (!form.contains(e.target)) close(); });
+    form.addEventListener('submit', e => { if (!q.value.trim()) { e.preventDefault(); q.focus(); } });
+  }
+
   return { esc, site, products, partners, notices, effects, inCat, isOwn, fail, reveal, countUp };
 })();

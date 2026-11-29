@@ -57,8 +57,7 @@ p{margin:0 0 1em;max-width:68ch}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:center}
 .hero-logo{width:min(300px,75%);height:auto;margin:0 0 26px}
 .hero p{color:var(--muted);font-size:17.5px}
-.hero-right{display:flex;flex-direction:column;gap:16px}
-.mosaic{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:16px;height:clamp(400px,58vh,560px)}
+.mosaic{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:16px;height:clamp(460px,64vh,620px)}
 .tile{position:relative;border-radius:var(--r);overflow:hidden;background:var(--tint);text-decoration:none;color:inherit;transition:transform .3s}
 a.tile:hover{transform:translateY(-4px)}
 .tile .cap{position:absolute;left:24px;top:22px;right:24px;z-index:2;font-weight:800;font-size:clamp(17px,1.6vw,21px);line-height:1.35;color:var(--deep);font-family:"Noto Sans KR",sans-serif}
@@ -278,14 +277,17 @@ a.plogo:hover{background:#fff}
 a.plogo:hover img{transform:scale(1.06)}
 .pcard:has(a.plogo:hover){border-color:var(--lime);box-shadow:0 14px 36px rgba(23,34,15,.1)}
 
-/* hero search */
+/* search strip under the menu */
+.sbar{position:relative;z-index:19;background:var(--soft);border-bottom:1px solid var(--line);padding:14px max(5vw,16px)}
+.sbar .wrap{max-width:760px}
+.sbar .hsearch{box-shadow:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .hsearch{position:relative;display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 6px 6px 50px;box-shadow:var(--shadow);transition:border-color .2s,box-shadow .2s}
 .hsearch:focus-within{border-color:var(--lime);box-shadow:0 0 0 4px var(--tint),var(--shadow)}
 .hsearch>svg{position:absolute;left:20px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--green)}
-.hsearch input{flex:1;border:0;outline:0;min-height:48px;padding:0 4px;font-size:16.5px;background:transparent;border-radius:0}
+.hsearch input{flex:1;border:0;outline:0;min-height:44px;padding:0 4px;font-size:16.5px;background:transparent;border-radius:0}
 .hsearch input:focus{outline:0;border:0}
-.hsearch .btn{min-height:48px;padding:0 24px;flex:none}
+.hsearch .btn{min-height:44px;padding:0 24px;flex:none}
 .hsug{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:15;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 40px rgba(23,34,15,.14);max-height:360px;overflow:auto}
 .hsug a{display:block;padding:10px 14px;border-radius:12px;text-decoration:none}
 .hsug a:hover,.hsug a[aria-selected=true]{background:var(--tint)}
