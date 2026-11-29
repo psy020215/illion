@@ -25,6 +25,7 @@
       ].map(([v, suf, l, from]) => `<div><b><span data-n="${esc(v)}" data-from="${from}">${esc(v)}</span><i>${suf}</i></b><span>${l}</span></div>`).join('');
       setText('hero-count', ps.length); setText('hero-makers', makers.length); setText('hero-own', own.length);
       window.ILION.countUp($('stats'));
+      heroSearch(ps);
 
       $('own').innerHTML = own.map(p => `<a class="card own-card rv" href="products.html?q=${encodeURIComponent(p.name)}">
         <h3>${esc(p.name)}</h3>${p.eff ? effTags(p) : ''}<p class="inci" style="margin-top:10px">${esc(p.inci)}</p></a>`).join('');
@@ -117,15 +118,50 @@
         const href = url(p.site);
         const logo = p.logo ? `<img src="content/partners/${encodeURIComponent(p.logo)}" alt="${esc(p.name)} 로고" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'pname',textContent:this.alt.replace(/ 로고$/,'')}))">`
                             : `<span class="pname">${esc(p.name)}</span>`;
-        const inner = `<div class="plogo">${logo}</div>
-          <div class="pinfo"><h3>${esc(p.name)}</h3>${p.desc ? `<p>${esc(p.desc)}</p>` : ''}
-          ${href ? `<span class="pgo">홈페이지 방문 ↗</span>` : ''}</div>`;
-        return href
-          ? `<a class="pcard rv" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(p.name)} 홈페이지 (새 창)">${inner}</a>`
-          : `<div class="pcard rv">${inner}</div>`;
+        const face = href
+          ? `<a class="plogo" href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="${esc(p.name)} 홈페이지로 이동" aria-label="${esc(p.name)} 홈페이지 (새 창)">${logo}</a>`
+          : `<div class="plogo">${logo}</div>`;
+        return `<div class="pcard rv">${face}<div class="pinfo"><h3>${esc(p.name)}</h3>${p.desc ? `<p>${esc(p.desc)}</p>` : ''}</div></div>`;
       }).join('') || '<p class="empty">등록된 파트너가 없어요.</p>';
       window.ILION.reveal();
     }).catch(e => fail($('partners'), e));
+  }
+
+  /* 메인 원료 검색: 입력하면 바로 아래에 추천, 검색 버튼은 취급 원료 페이지로 */
+  function heroSearch(ps) {
+    const form = $('hsearch'), q = $('hq'), box = $('hsug');
+    if (!form) return;
+    let items = [], sel = -1;
+    const mark = (txt, k) => { const e = esc(txt); if (!k) return e;
+      return e.replace(new RegExp(esc(k).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), m => `<mark>${m}</mark>`); };
+    const close = () => { box.hidden = true; q.setAttribute('aria-expanded', 'false'); sel = -1; };
+    const show = () => {
+      const k = q.value.trim(); if (!k) return close();
+      const kl = k.toLowerCase();
+      const hits = ps.filter(p => [p.name, p.maker, p.inci, p.eff].join(' ').toLowerCase().includes(kl));
+      items = hits.slice(0, 6);
+      box.innerHTML = items.map((p, i) => `<li><a role="option" id="hs${i}" href="products.html?q=${encodeURIComponent(p.name)}">
+          <b>${mark(p.name, k)}</b><small>${mark(p.maker, k)}${p.eff ? ' · ' + mark(p.eff, k) : ''}</small></a></li>`).join('')
+        + (hits.length ? `<li><a class="all" href="products.html?q=${encodeURIComponent(k)}">'${esc(k)}' 검색 결과 ${hits.length}개 모두 보기 →</a></li>`
+                       : `<li class="none">'${esc(k)}'에 맞는 원료가 없어요. 다른 단어로 찾아보세요.</li>`);
+      box.hidden = false; q.setAttribute('aria-expanded', 'true'); sel = -1;
+    };
+    const move = d => {
+      const links = [...box.querySelectorAll('a')]; if (!links.length) return;
+      sel = (sel + d + links.length) % links.length;
+      links.forEach((a, i) => a.setAttribute('aria-selected', i === sel));
+      q.setAttribute('aria-activedescendant', links[sel].id || '');
+    };
+    q.addEventListener('input', show);
+    q.addEventListener('focus', () => q.value.trim() && show());
+    q.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (box.hidden) show(); move(1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+      else if (e.key === 'Escape') close();
+      else if (e.key === 'Enter' && sel >= 0) { e.preventDefault(); box.querySelectorAll('a')[sel].click(); }
+    });
+    document.addEventListener('click', e => { if (!form.contains(e.target)) close(); });
+    form.addEventListener('submit', e => { if (!q.value.trim()) { e.preventDefault(); q.focus(); } });
   }
 
   function contact(c) {

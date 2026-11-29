@@ -57,7 +57,8 @@ p{margin:0 0 1em;max-width:68ch}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:center}
 .hero-logo{width:min(300px,75%);height:auto;margin:0 0 26px}
 .hero p{color:var(--muted);font-size:17.5px}
-.mosaic{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:16px;height:clamp(460px,68vh,640px)}
+.hero-right{display:flex;flex-direction:column;gap:16px}
+.mosaic{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:16px;height:clamp(400px,58vh,560px)}
 .tile{position:relative;border-radius:var(--r);overflow:hidden;background:var(--tint);text-decoration:none;color:inherit;transition:transform .3s}
 a.tile:hover{transform:translateY(-4px)}
 .tile .cap{position:absolute;left:24px;top:22px;right:24px;z-index:2;font-weight:800;font-size:clamp(17px,1.6vw,21px);line-height:1.35;color:var(--deep);font-family:"Noto Sans KR",sans-serif}
@@ -264,13 +265,33 @@ dl.info dd{margin:0;overflow-wrap:anywhere;font-weight:600}
 /* partners */
 .pgrid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .pcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s}
-.pcard:hover{transform:translateY(-4px);border-color:var(--lime);box-shadow:0 14px 36px rgba(23,34,15,.1)}
+
 .plogo{display:grid;place-items:center;height:150px;padding:24px 28px;background:var(--soft);border-bottom:1px solid var(--line);text-decoration:none}
 .plogo img{max-width:100%;max-height:90px;object-fit:contain}
 .pname{font:800 22px/1.25 "Hanken Grotesk","Noto Sans KR",sans-serif;color:var(--deep);text-align:center}
 .pinfo{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
 .pinfo h3{font-size:17px;margin:0 0 6px}
 .pinfo p{font-size:14.5px;color:var(--muted);margin:0 0 12px}
-.pcard{text-decoration:none;color:inherit}
-.pgo{margin-top:auto;font-weight:700;font-size:14.5px;color:var(--green)}
-a.pcard:hover .pgo{text-decoration:underline}
+a.plogo{cursor:pointer;transition:background .25s}
+a.plogo img{transition:transform .3s}
+a.plogo:hover{background:#fff}
+a.plogo:hover img{transform:scale(1.06)}
+.pcard:has(a.plogo:hover){border-color:var(--lime);box-shadow:0 14px 36px rgba(23,34,15,.1)}
+
+/* hero search */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hsearch{position:relative;display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 6px 6px 50px;box-shadow:var(--shadow);transition:border-color .2s,box-shadow .2s}
+.hsearch:focus-within{border-color:var(--lime);box-shadow:0 0 0 4px var(--tint),var(--shadow)}
+.hsearch>svg{position:absolute;left:20px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--green)}
+.hsearch input{flex:1;border:0;outline:0;min-height:48px;padding:0 4px;font-size:16.5px;background:transparent;border-radius:0}
+.hsearch input:focus{outline:0;border:0}
+.hsearch .btn{min-height:48px;padding:0 24px;flex:none}
+.hsug{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:15;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 40px rgba(23,34,15,.14);max-height:360px;overflow:auto}
+.hsug a{display:block;padding:10px 14px;border-radius:12px;text-decoration:none}
+.hsug a:hover,.hsug a[aria-selected=true]{background:var(--tint)}
+.hsug b{display:block;font-size:15.5px}
+.hsug small{display:block;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hsug mark{background:#e3f2c2;color:inherit;border-radius:3px}
+.hsug .all{color:var(--green);font-weight:700;font-size:14.5px}
+.hsug .none{padding:12px 14px;color:var(--muted);font-size:14.5px}
+@media(max-width:480px){.hsearch{padding-left:44px}.hsearch>svg{left:16px}.hsearch .btn{padding:0 16px}}
