@@ -25,14 +25,6 @@
       </div>
     </div>
     <div class="mosaic">
-      <div class="tile net rv">
-        <div class="cap">원료와 아이디어를 잇는<br>네트워크<small>국내외 제조사와 고객을 연결합니다</small></div>
-        <div class="fig neural" id="neural" data-theme="light">
-          <img src="assets/hero-network.jpg" alt="" aria-hidden="true">
-          <canvas aria-label="핀과 실로 엮인 네트워크 그래픽. 마우스를 올리면 신호가 퍼집니다" role="img"></canvas>
-        </div>
-        <span class="hint">마우스를 올리거나 터치해 보세요</span>
-      </div>
       <a class="tile photo rv" href="about.html">
         <img src="assets/img/about-photo.jpg" alt="연두색 배경 위 화장품 크림과 초록 잎" loading="eager">
         <div class="cap">회사 소개 →</div>
@@ -40,6 +32,10 @@
       <a class="tile num rv" href="products.html">
         <div class="cap">취급 원료</div>
         <b id="hero-count">138</b><span>개 원료 · <span id="hero-makers">23</span>개 제조사</span>
+      </a>
+      <a class="tile mine rv" href="products.html?maker=ILION%20KOREA">
+        <div class="cap">자체 개발 원료</div>
+        <b id="hero-own">8</b><span>이리온 코리아가 직접 만든 원료 →</span>
       </a>
     </div>
   </div>
@@ -85,7 +81,7 @@
 
 <section class="band">
   <div class="wrap">
-    <div class="shead rv"><div><span class="label">Partners</span><h2>협력 제조사</h2><p class="muted">제조사를 누르면 해당 원료만 볼 수 있어요.</p></div></div>
+    <div class="shead rv"><div><span class="label">Partners</span><h2>협력 제조사</h2><p class="muted">제조사를 누르면 해당 원료만 볼 수 있어요.</p></div><a class="more" href="partners.html">파트너스 보기 →</a></div>
     <div class="makers rv" id="makers"></div>
   </div>
 </section>
@@ -101,7 +97,6 @@
 
 <footer id="site-footer"></footer>
 <script src="assets/vendor/js-yaml.min.js"></script>
-<script src="assets/js/neural.js"></script>
 <script src="assets/js/main.js"></script>
 <script src="assets/js/pages.js"></script>
 </body>

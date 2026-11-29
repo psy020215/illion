@@ -23,7 +23,7 @@
       $('stats').innerHTML = [
         [c.founded, '', '설립 연도', 1990], [ps.length, '+', '취급 원료', 0], [makers.length, '', '협력 제조사', 0], [own.length, '', '자체 개발 원료', 0]
       ].map(([v, suf, l, from]) => `<div><b><span data-n="${esc(v)}" data-from="${from}">${esc(v)}</span><i>${suf}</i></b><span>${l}</span></div>`).join('');
-      setText('hero-count', ps.length); setText('hero-makers', makers.length);
+      setText('hero-count', ps.length); setText('hero-makers', makers.length); setText('hero-own', own.length);
       window.ILION.countUp($('stats'));
 
       $('own').innerHTML = own.map(p => `<a class="card own-card rv" href="products.html?q=${encodeURIComponent(p.name)}">
@@ -90,7 +90,6 @@
       const a = s.about || {}, c = s.company || {};
       setText('lead2', a.lead); setText('intro-ko', a.intro_ko); setText('intro-en', a.intro_en);
       $('values').innerHTML = (a.values || []).map(v => `<div class="card"><h3>${esc(v.title)}</h3><p>${esc(v.text)}</p></div>`).join('');
-      $('history').innerHTML = (a.history || []).map(h => `<li><b>${esc(h.year)}</b><div>${esc(h.text)}</div></li>`).join('');
       contact(c);
     }).catch(e => fail($('values'), e));
   }
@@ -108,6 +107,24 @@
         $('form-ok').classList.add('show');
       });
     }).catch(e => fail($('info'), e));
+  }
+
+  /* ── 파트너스 ── */
+  if (page === 'partners') {
+    Promise.all([window.ILION.partners(), products()]).then(([list, ps]) => {
+      const url = u => { u = (u || '').trim(); if (!u) return ''; if (!/^https?:\/\//i.test(u)) u = 'https://' + u; return u; };
+      $('partners').innerHTML = list.map(p => {
+        const href = url(p.site), n = ps.filter(x => x.maker.toLowerCase() === p.name.toLowerCase()).length;
+        const logo = p.logo ? `<img src="content/partners/${encodeURIComponent(p.logo)}" alt="${esc(p.name)} 로고" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'pname',textContent:this.alt.replace(/ 로고$/,'')}))">`
+                            : `<span class="pname">${esc(p.name)}</span>`;
+        const face = href ? `<a class="plogo" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(p.name)} 홈페이지 (새 창)">${logo}</a>` : `<div class="plogo">${logo}</div>`;
+        return `<article class="pcard rv">${face}
+          <div class="pinfo"><h3>${esc(p.name)}</h3>${p.desc ? `<p>${esc(p.desc)}</p>` : ''}
+          <div class="plinks">${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">홈페이지 ↗</a>` : ''}
+          ${n ? `<a href="products.html?maker=${encodeURIComponent(p.name)}">취급 원료 ${n}개 →</a>` : ''}</div></div></article>`;
+      }).join('') || '<p class="empty">등록된 파트너가 없어요.</p>';
+      window.ILION.reveal();
+    }).catch(e => fail($('partners'), e));
   }
 
   function contact(c) {

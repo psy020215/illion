@@ -46,6 +46,12 @@ window.ILION = (() => {
   const inCat = (p, cat) => (cat.keywords || []).some(k => p.eff.toLowerCase().includes(String(k).toLowerCase()));
   const isOwn = (p, s) => p.maker.toLowerCase() === String(s?.company?.short || 'ILION KOREA').toLowerCase();
 
+  let _partners;
+  const partners = () => _partners ||= text('content/partners.csv').then(t =>
+    parseCSV(t).filter(r => r.some(c => c.trim())).slice(1).map(r => ({
+      name: (r[0] || '').trim(), site: (r[1] || '').trim(), logo: (r[2] || '').trim(), desc: (r[3] || '').trim()
+    })).filter(p => p.name));
+
   let _notices;
   const notices = () => _notices ||= text('content/notices.md').then(t => {
     t = t.replace(/<!--[\s\S]*?-->/g, '');
@@ -68,7 +74,7 @@ window.ILION = (() => {
 
   // 머리말·꼬리말
   const page = document.body.dataset.page || 'home';
-  const links = [['about', 'about.html', '회사 소개'], ['products', 'products.html', '취급 원료'], ['notice', 'notice.html', '공지사항'], ['contact', 'contact.html', '문의하기']];
+  const links = [['about', 'about.html', '회사 소개'], ['products', 'products.html', '취급 원료'], ['partners', 'partners.html', '파트너스'], ['notice', 'notice.html', '공지사항'], ['contact', 'contact.html', '문의하기']];
   const header = document.getElementById('site-header');
   if (header) {
     header.className = 'top';
@@ -146,5 +152,5 @@ window.ILION = (() => {
   const onScroll = () => { top.classList.toggle('show', scrollY > 600); header?.classList.toggle('scrolled', scrollY > 10); };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  return { esc, site, products, notices, effects, inCat, isOwn, fail, reveal, countUp };
+  return { esc, site, products, partners, notices, effects, inCat, isOwn, fail, reveal, countUp };
 })();
