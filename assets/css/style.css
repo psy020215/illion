@@ -262,7 +262,7 @@ dl.info dd{margin:0;overflow-wrap:anywhere;font-weight:600}
 .stats b span{font-size:inherit;color:inherit}
 
 /* partners */
-.pgrid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.pgrid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .pcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s}
 .pcard:hover{transform:translateY(-4px);border-color:var(--lime);box-shadow:0 14px 36px rgba(23,34,15,.1)}
 .plogo{display:grid;place-items:center;height:150px;padding:24px 28px;background:var(--soft);border-bottom:1px solid var(--line);text-decoration:none}
@@ -271,6 +271,6 @@ dl.info dd{margin:0;overflow-wrap:anywhere;font-weight:600}
 .pinfo{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
 .pinfo h3{font-size:17px;margin:0 0 6px}
 .pinfo p{font-size:14.5px;color:var(--muted);margin:0 0 12px}
-.plinks{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 16px}
-.plinks a{font-weight:700;font-size:14.5px;color:var(--green);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
-.plinks a:hover{text-decoration:underline}
+.pcard{text-decoration:none;color:inherit}
+.pgo{margin-top:auto;font-weight:700;font-size:14.5px;color:var(--green)}
+a.pcard:hover .pgo{text-decoration:underline}

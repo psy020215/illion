@@ -111,17 +111,18 @@
 
   /* ── 파트너스 ── */
   if (page === 'partners') {
-    Promise.all([window.ILION.partners(), products()]).then(([list, ps]) => {
+    window.ILION.partners().then(list => {
       const url = u => { u = (u || '').trim(); if (!u) return ''; if (!/^https?:\/\//i.test(u)) u = 'https://' + u; return u; };
       $('partners').innerHTML = list.map(p => {
-        const href = url(p.site), n = ps.filter(x => x.maker.toLowerCase() === p.name.toLowerCase()).length;
+        const href = url(p.site);
         const logo = p.logo ? `<img src="content/partners/${encodeURIComponent(p.logo)}" alt="${esc(p.name)} 로고" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'pname',textContent:this.alt.replace(/ 로고$/,'')}))">`
                             : `<span class="pname">${esc(p.name)}</span>`;
-        const face = href ? `<a class="plogo" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(p.name)} 홈페이지 (새 창)">${logo}</a>` : `<div class="plogo">${logo}</div>`;
-        return `<article class="pcard rv">${face}
+        const inner = `<div class="plogo">${logo}</div>
           <div class="pinfo"><h3>${esc(p.name)}</h3>${p.desc ? `<p>${esc(p.desc)}</p>` : ''}
-          <div class="plinks">${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">홈페이지 ↗</a>` : ''}
-          ${n ? `<a href="products.html?maker=${encodeURIComponent(p.name)}">취급 원료 ${n}개 →</a>` : ''}</div></div></article>`;
+          ${href ? `<span class="pgo">홈페이지 방문 ↗</span>` : ''}</div>`;
+        return href
+          ? `<a class="pcard rv" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(p.name)} 홈페이지 (새 창)">${inner}</a>`
+          : `<div class="pcard rv">${inner}</div>`;
       }).join('') || '<p class="empty">등록된 파트너가 없어요.</p>';
       window.ILION.reveal();
     }).catch(e => fail($('partners'), e));
