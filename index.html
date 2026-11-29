@@ -24,6 +24,14 @@
         <a class="btn sec" href="contact.html">원료 문의</a>
       </div>
     </div>
+    <div class="hero-right">
+      <form class="hsearch" id="hsearch" action="products.html" method="get" role="search">
+        <label for="hq" class="sr">원료 검색</label>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="hq" name="q" type="search" placeholder="원료명, INCI, 효능, 제조사로 검색" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hsug" aria-autocomplete="list">
+        <button class="btn pri" type="submit">검색</button>
+        <ul class="hsug" id="hsug" role="listbox" hidden></ul>
+      </form>
     <div class="mosaic">
       <a class="tile photo rv" href="about.html">
         <img src="assets/img/about-photo.jpg" alt="연두색 배경 위 화장품 크림과 초록 잎" loading="eager">
@@ -37,6 +45,7 @@
         <div class="cap">자체 개발 원료</div>
         <b id="hero-own">8</b><span>이리온 코리아가 직접 만든 원료 →</span>
       </a>
+    </div>
     </div>
   </div>
 </section>

@@ -152,18 +152,9 @@ window.ILION = (() => {
   const onScroll = () => { top.classList.toggle('show', scrollY > 600); header?.classList.toggle('scrolled', scrollY > 10); };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  // ── 메뉴 아래 원료 검색 줄 (취급 원료 페이지 제외) ──
-  if (header && page !== 'products') {
-    const bar = document.createElement('div');
-    bar.className = 'sbar';
-    bar.innerHTML = `<div class="wrap"><form class="hsearch" id="hsearch" action="products.html" method="get" role="search">
-      <label for="hq" class="sr">원료 검색</label>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-      <input id="hq" name="q" type="search" placeholder="원료명, INCI, 효능, 제조사로 검색" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hsug" aria-autocomplete="list">
-      <button class="btn pri" type="submit">검색</button>
-      <ul class="hsug" id="hsug" role="listbox" hidden></ul></form></div>`;
-    header.after(bar);
-    const form = bar.querySelector('form'), q = bar.querySelector('#hq'), box = bar.querySelector('#hsug');
+  // ── 원료 검색칸 (페이지에 #hsearch가 있을 때만) ──
+  if (document.getElementById('hsearch')) {
+    const form = document.getElementById('hsearch'), q = document.getElementById('hq'), box = document.getElementById('hsug');
     let ps = null, sel = -1;
     const load = () => ps ? Promise.resolve(ps) : products().then(x => (ps = x));
     const mark = (txt, k) => { const e = esc(txt); if (!k) return e;

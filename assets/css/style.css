@@ -57,7 +57,7 @@ p{margin:0 0 1em;max-width:68ch}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:center}
 .hero-logo{width:min(300px,75%);height:auto;margin:0 0 26px}
 .hero p{color:var(--muted);font-size:17.5px}
-.mosaic{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:16px;height:clamp(460px,64vh,620px)}
+.mosaic{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:16px;height:clamp(420px,58vh,580px)}
 .tile{position:relative;border-radius:var(--r);overflow:hidden;background:var(--tint);text-decoration:none;color:inherit;transition:transform .3s}
 a.tile:hover{transform:translateY(-4px)}
 .tile .cap{position:absolute;left:24px;top:22px;right:24px;z-index:2;font-weight:800;font-size:clamp(17px,1.6vw,21px);line-height:1.35;color:var(--deep);font-family:"Noto Sans KR",sans-serif}
@@ -277,10 +277,9 @@ a.plogo:hover{background:#fff}
 a.plogo:hover img{transform:scale(1.06)}
 .pcard:has(a.plogo:hover){border-color:var(--lime);box-shadow:0 14px 36px rgba(23,34,15,.1)}
 
-/* search strip under the menu */
-.sbar{position:relative;z-index:19;background:var(--soft);border-bottom:1px solid var(--line);padding:14px max(5vw,16px)}
-.sbar .wrap{max-width:760px}
-.sbar .hsearch{box-shadow:none}
+/* hero search (above the cards) */
+.hero-right{display:flex;flex-direction:column;gap:18px}
+.hero-right .hsearch{z-index:10}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .hsearch{position:relative;display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 6px 6px 50px;box-shadow:var(--shadow);transition:border-color .2s,box-shadow .2s}
 .hsearch:focus-within{border-color:var(--lime);box-shadow:0 0 0 4px var(--tint),var(--shadow)}
